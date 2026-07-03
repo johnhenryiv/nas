@@ -39,9 +39,17 @@ Portainer stacks on Synology usually bind-mount folders under `/volume1/docker`.
    ```
 4. **Verify permissions**: Docker Desktop on Mac runs containers inside a Linux VM, so ownership/UID mismatches from Synology's DSM users are usually not an issue, but double-check any files that rely on specific UID/GID mappings.
 
+### Optional: Automate Steps 2-3 with a Script
+
+[`scripts/migrate-portainer-to-docker-desktop.sh`](scripts/migrate-portainer-to-docker-desktop.sh) in this repo runs the `rsync` copy and starts Portainer CE on Docker Desktop for you:
+
+```bash
+./scripts/migrate-portainer-to-docker-desktop.sh your-user@<nas-ip> /volume1/docker ~/docker-data
+```
+
 ## Step 3: Install Portainer on Docker Desktop (Optional)
 
-If you want to keep managing containers through Portainer's UI on your Mac:
+If you didn't use the script above and want to keep managing containers through Portainer's UI on your Mac:
 
 1. **Create a volume for Portainer's data**:
    ```bash
