@@ -1,0 +1,30 @@
+{
+  "name": "nas-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server exposing Synology DSM File Station, System, Docker/Container Manager, Download Station, and Notification tools to MCP clients.",
+  "type": "module",
+  "bin": {
+    "nas-mcp-server": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "undici": "^6.21.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
